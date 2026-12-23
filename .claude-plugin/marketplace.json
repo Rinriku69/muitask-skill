@@ -1,0 +1,12 @@
+{
+  "name": "muitask",
+  "owner": { "name": "Rinriku" },
+  "description": "Claude Code plugins for MuiTask (muitask.com).",
+  "plugins": [
+    {
+      "name": "muitask",
+      "source": "./",
+      "description": "Keeps your MuiTask backlog in step with your work."
+    }
+  ]
+}

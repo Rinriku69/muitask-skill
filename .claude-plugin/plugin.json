@@ -1,0 +1,10 @@
+{
+  "name": "muitask",
+  "version": "1.0.0",
+  "description": "Keeps your MuiTask backlog in step with your work: finds tasks, marks them started and done, links PRs, closes tasks whose PRs merged, tidies tags and plans due dates.",
+  "author": { "name": "Rinriku" },
+  "homepage": "https://muitask.com",
+  "repository": "https://github.com/Rinriku69/muitask-skill",
+  "license": "MIT",
+  "keywords": ["muitask", "tasks", "backlog", "mcp"]
+}
