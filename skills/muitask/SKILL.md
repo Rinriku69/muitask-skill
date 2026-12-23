@@ -11,18 +11,18 @@ The goal behind every rule here: the user should be able to trust the backlog wi
 
 ## 1. Reaching the server
 
-- The tools come from the MuiTask MCP server. The server name is whatever the user gave it, so the tools look like `mcp__<server>__list_tasks`. They are usually deferred: find them once with `ToolSearch` (query `list_areas list_tasks get_task update_task`), then load every schema you expect to need in one `select:` call.
-- Tools: `list_areas`, `list_tasks`, `get_task`, `add_task`, `add_tasks`, `add_group`, `update_task`, `complete_task`, `toggle_step`, `set_kind_look`. There is no delete tool on purpose: deleting stays in the web app.
+- The tools come from the MuiTask MCP server. The server name is whatever the user gave it, so the tools look like `mcp__<server>__list_tasks`. They are usually deferred: find them once with `ToolSearch` (query `list_folders list_tasks get_task update_task`), then load every schema you expect to need in one `select:` call.
+- Tools: `list_folders`, `list_tasks`, `get_task`, `add_task`, `add_tasks`, `add_list`, `update_task`, `complete_task`, `toggle_step`, `set_tag_look`. There is no delete tool on purpose: deleting stays in the web app.
 - If two MuiTask servers show up (often a `localhost` dev copy and the real one), use the one that answers with real data and say once which one you used.
 - If no server answers, tell the user the backlog is unreachable. Never skip the backlog step silently: they rely on it being current.
 - Not set up yet, or the server answers 401? The plugin brings the server along: ask the user to run `/mcp`, pick the MuiTask server and sign in. Without the plugin, point them to the README of this skill.
 
 ## 2. The model
 
-- The app says folder > list > section, plus tags. The API says `area` > `group` > `layer`, plus `kind`. When the user says one word, use the matching field. A tag is a label from the folder's own tag list, not a level under a section. Any level may be empty.
-- Call `list_areas` before adding, moving or tagging: it has the real names of lists, sections, tags and statuses. Never guess a name. Names may carry a hint in brackets, e.g. `UXUI (screens, HUD)`: pass the part before the bracket, read the hint to choose.
+- Folder > list > section, plus tags. The tools use the same words as fields: `folder`, `list`, `section`, `tag`. A tag is a label from the folder's own tag list, not a level under a section. Any level may be empty.
+- Call `list_folders` before adding, moving or tagging: it has the real names of lists, sections, tags and statuses. Never guess a name. Names may carry a hint in brackets, e.g. `UXUI (screens, HUD)`: pass the part before the bracket, read the hint to choose.
 - Every task has an id such as `MS-42` (folder prefix + number). Use it wherever a tool asks for a slug.
-- Status: `todo`, `waiting` (fill `waitingOn`), `done`, or one of the folder's own statuses from `list_areas` (e.g. `Doing`, `Testing`). A folder status means started but not finished. Status says how far a task is; a tag says what sort of task it is.
+- Status: `todo`, `waiting` (fill `waitingOn`), `done`, or one of the folder's own statuses from `list_folders` (e.g. `Doing`, `Testing`). A folder status means started but not finished. Status says how far a task is; a tag says what sort of task it is.
 - Steps are a short checklist (title and done). Anything with its own date or its own discussion should be its own task, linked with `waitsFor`.
 - `waitsFor`: must be done first. `relatedTo`: worth reading together (same folder). `refs`: files, branch, commit. `links`: URLs such as the PR.
 - Shared folders (`shared: true`) have members; tasks there may have an `assignee`. Do not change an assignee unless asked.
