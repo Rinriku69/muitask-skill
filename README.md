@@ -35,7 +35,14 @@ If you added MuiTask earlier with `claude mcp add ... --header "x-api-key: ..."`
 
 ## 2. Other AI apps
 
-The MuiTask server works with any app that supports remote MCP servers with sign-in (OAuth), such as ChatGPT, Cursor, Codex and VS Code: add `https://muitask.com/api/mcp` as a server and sign in. The skill file in `skills/muitask/SKILL.md` is plain Markdown, so agents that read skill or instruction files can use it too.
+The MuiTask server works with any app that supports remote MCP servers with sign-in (OAuth), such as ChatGPT, Claude, Codex, Gemini CLI, Grok Build and VS Code: add `https://muitask.com/api/mcp` as a server and sign in. Step-by-step setup for each app: https://muitask.com/connect
+
+The skill works in other apps too:
+
+- Claude (web and desktop) and ChatGPT: download [muitask-skill.zip](https://github.com/Rinriku69/muitask-skill/releases/latest/download/muitask-skill.zip) and upload it as a skill.
+- Codex and Grok Build: copy `skills/muitask` into `~/.agents/skills/`.
+- Gemini CLI: `gemini skills install https://github.com/Rinriku69/muitask-skill.git --path skills/muitask`
+- VS Code: run Chat: Install Plugin From Source with this repository. It adds the server and the skill together.
 
 ## 3. Use it
 
