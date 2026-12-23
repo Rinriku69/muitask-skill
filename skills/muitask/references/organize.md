@@ -4,7 +4,7 @@ Tags, lists, sections, duplicates and oversized tasks. The user's structure is t
 
 ## Step 1: read the structure and the tasks
 
-1. `list_areas`: the folder's lists, sections, tags (with their meaning, if the names make it clear) and statuses.
+1. `list_folders`: the folder's lists, sections, tags (with their meaning, if the names make it clear) and statuses.
 2. `list_tasks` for the folder, status `open`. `get_task` on the tasks you need to judge, in parallel.
 
 ## Step 2: find what is off
@@ -29,12 +29,12 @@ Ask with AskUserQuestion: apply all / apply some (multiSelect over the rows, up 
 
 ### Tags
 
-- Use only tags that exist in `list_areas`. The API cannot create a tag. If a new tag would clearly help (many tasks fit no existing tag), suggest its name and tell the user to add it in the app (folder settings), then tag the tasks on the next pass.
-- `set_kind_look` changes a tag's icon or colour for everyone in the folder and only the owner can do it. Use it only when the user asks for it.
+- Use only tags that exist in `list_folders`. The API cannot create a tag. If a new tag would clearly help (many tasks fit no existing tag), suggest its name and tell the user to add it in the app (folder settings), then tag the tasks on the next pass.
+- `set_tag_look` changes a tag's icon or colour for everyone in the folder and only the owner can do it. Use it only when the user asks for it.
 
 ### Lists
 
-- A new list can be added with `add_group` (name, optional short note). Suggest it first; add it only once the user agrees.
+- A new list can be added with `add_list` (name, optional short note). Suggest it first; add it only once the user agrees.
 
 ## Tasks with many steps
 
