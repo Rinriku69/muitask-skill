@@ -12,27 +12,30 @@ With it installed, Claude:
 - asks you by when each piece of work should be finished, then lays out due dates for you to approve;
 - goes through vague tasks with you and writes the answers back.
 
-## 1. Connect MuiTask to Claude Code
-
-1. In MuiTask, open **Settings** and create an API key (it starts with `mt_`).
-2. Add the MCP server once, for all your projects:
-
-   ```sh
-   claude mcp add --transport http --scope user muitask https://muitask.com/api/mcp --header "x-api-key: mt_your_key"
-   ```
-
-3. Check it with `claude mcp list`, or `/mcp` inside Claude Code.
-
-## 2. Install the skill
-
-As a plugin (updates with `/plugin marketplace update`):
+## 1. Install
 
 ```
 /plugin marketplace add Rinriku69/muitask-skill
 /plugin install muitask@muitask
 ```
 
-Or by hand: copy `skills/muitask` into `~/.claude/skills/` (all projects) or into `.claude/skills/` of one project.
+This installs the skill and connects the MuiTask server (`https://muitask.com/api/mcp`) in one go. The first time Claude uses MuiTask, run `/mcp`, pick the muitask server and sign in with your MuiTask account in the browser. No API key to copy. You can see and disconnect the apps you allowed in MuiTask under **Settings > Connections**.
+
+Updates come with `/plugin marketplace update`.
+
+### Already connected with an API key?
+
+If you added MuiTask earlier with `claude mcp add ... --header "x-api-key: ..."`, you now have two MuiTask servers. Remove the old one with `claude mcp remove muitask` (add `--scope user` if you added it for all projects), or keep it and the skill uses whichever answers.
+
+### Without the plugin system
+
+- Skill only: copy `skills/muitask` into `~/.claude/skills/` (all projects) or `.claude/skills/` of one project.
+- Server only: `claude mcp add --transport http --scope user muitask https://muitask.com/api/mcp`, then `/mcp` to sign in.
+- Tools that cannot sign in can still use an API key from **Settings > API keys** in MuiTask: `--header "x-api-key: mt_your_key"`.
+
+## 2. Other AI apps
+
+The MuiTask server works with any app that supports remote MCP servers with sign-in (OAuth), such as ChatGPT, Cursor, Codex and VS Code: add `https://muitask.com/api/mcp` as a server and sign in. The skill file in `skills/muitask/SKILL.md` is plain Markdown, so agents that read skill or instruction files can use it too.
 
 ## 3. Use it
 

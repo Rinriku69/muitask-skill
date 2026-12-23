@@ -15,7 +15,7 @@ The goal behind every rule here: the user should be able to trust the backlog wi
 - Tools: `list_areas`, `list_tasks`, `get_task`, `add_task`, `add_tasks`, `add_group`, `update_task`, `complete_task`, `toggle_step`, `set_kind_look`. There is no delete tool on purpose: deleting stays in the web app.
 - If two MuiTask servers show up (often a `localhost` dev copy and the real one), use the one that answers with real data and say once which one you used.
 - If no server answers, tell the user the backlog is unreachable. Never skip the backlog step silently: they rely on it being current.
-- Not set up yet? Point the user to the README of this skill (API key from Settings in the app, then `claude mcp add`).
+- Not set up yet, or the server answers 401? The plugin brings the server along: ask the user to run `/mcp`, pick the MuiTask server and sign in. Without the plugin, point them to the README of this skill.
 
 ## 2. The model
 

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "muitask": {
+      "type": "http",
+      "url": "https://muitask.com/api/mcp"
+    }
+  }
+}
