@@ -61,6 +61,11 @@ It runs by itself while Claude works. You can also ask, in English or Thai:
 - Claude cannot create tags or delete tasks through the API. It suggests new tags for you to add in the app.
 - Tell Claude which folder belongs to a project once, and it will suggest writing that in the project's `CLAUDE.md`.
 
+## Data sent to other services
+
+- MuiTask (`muitask.com`): the tasks Claude reads and writes for you. See the [privacy policy](https://muitask.com/privacy).
+- GitHub, only if you use the GitHub CLI: to check whether work is merged, Claude looks up your pull requests by link, branch, task id or words from a task title. It uses your own `gh` login.
+
 ## License
 
 MIT
