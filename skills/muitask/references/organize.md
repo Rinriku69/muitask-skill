@@ -13,7 +13,7 @@ Tags, lists, sections, duplicates and oversized tasks. The user's structure is t
 - **Wrong list or section**: the task is about something another list covers.
 - **Duplicates and near-duplicates**: same work under two titles.
 - **Missing links**: one task cannot start before another (`waitsFor`), or two tasks are worth reading together (`relatedTo`).
-- **Status that lies**: started status but nothing happened for weeks, `waiting` with no `waitingOn`.
+- **Status that lies**: started status (not `Backlog`) but nothing happened for weeks, `waiting` with no `waitingOn`.
 - **Tasks with many steps** (below).
 
 ## Step 3: show the plan, then apply
