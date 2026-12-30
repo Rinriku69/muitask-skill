@@ -37,7 +37,7 @@ Before asking the next round, update the tasks (`update_task` calls in parallel)
 - Rename the title if the answer shows it was misleading.
 - Cross-link related tasks with `relatedTo`.
 - Duplicates: move the content into one task, then close the others with a note `Merged into MS-12 Shop prices (YYYY-MM-DD)`.
-- Stale or done: close with the reason.
+- Done: close with the reason. Stale: `Canceled` where the folder has it, else close with the reason.
 
 Example: `MS-42 Spitter is too strong`. Asked which part (damage, range, fire rate, kiting). The user answered: fire rate. The detail now says the problem is fire rate; damage, range and kiting are fine; still to decide: rest turns between shots or a 1-turn charge. Title becomes `Spitter fires too often`.
 
